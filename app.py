@@ -7,6 +7,9 @@ import streamlit as st
 
 import compare as c
 
+# 코드를 고칠 때 이 날짜도 함께 바꿔주세요.
+UPDATED = "2026-12-30 17:49"
+
 PRIME_URL = "https://www.spotvprime.co.kr/api/schedule/date/{date}"
 
 # 화면에 보이는 이름: (사이트, 채널 코드)
@@ -123,8 +126,9 @@ def describe_fix(day, a, b):
     return {"title": f"{day} {b['time']} {b['title']} (원본 {a['row']}행)", "lines": lines}
 
 
-st.set_page_config(page_title="편성표 도구")
-st.title("편성표 도구")
+st.set_page_config(page_title="업로드 확인", page_icon="🔍")
+st.title("업로드 확인 🔍")
+st.caption(f"마지막 수정: {UPDATED}")
 st.write("첨부한 파일에 있는 날짜를 홈페이지 편성표와 비교해요.")
 
 channel = st.selectbox("채널", list(CHANNELS))
